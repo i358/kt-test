@@ -1,8 +1,6 @@
 package util.vault.platform.linux
 
-import util.logger.LoggerInstance
 import util.vault.platform.MasterKeyProvider
-import java.io.FileNotFoundException
 import java.nio.file.Files
 import java.nio.file.Paths
 
