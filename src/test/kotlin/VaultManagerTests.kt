@@ -17,6 +17,7 @@ class VaultManagerTests {
     fun `test with pseudo master key`(@TempDir dir: Path){
         val crypt = EncryptionManager(AesGcmProvider())
         val testKey = crypt.generateMasterKey()
+        val testData = "bye bye, world!".toByteArray()
 
         val keyProvider = object : MasterKeyProvider{
             override fun getMasterKey(): ByteArray = testKey.copyOf()
@@ -25,12 +26,12 @@ class VaultManagerTests {
         val fileProvider = FileVaultProvider(dir.resolve("vault.enc"))
 
         val vault = VaultManager(fileProvider, keyProvider, crypt)
-        vault.save(testKey)
+        vault.save(testData)
+        logger.debug("Master key -> ${testKey.toHexString()}")
+        logger.debug(testData.decodeToString())
+        logger.debug(vault.load()?.decodeToString())
 
-        logger.debug(testKey.toHexString())
-        logger.debug(vault.load()?.toHexString())
-
-        assertContentEquals(testKey, vault.load())
+        assertContentEquals(testData, vault.load())
 
     }
 
