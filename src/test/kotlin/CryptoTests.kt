@@ -87,10 +87,11 @@ class CryptoTests {
         val newDpApi = DpApiProvider(masterKeyDir.resolve("master.key"))
         val newVault = VaultManager(fileProvider, newDpApi, crypt)
 
+        logger.debug(data.decodeToString())
         logger.debug(vault.load()?.decodeToString())
         logger.debug(newVault.load()?.decodeToString())
 
-        assertContentEquals(vault.load(), newVault.load())
+        assertContentEquals(data, newVault.load())
 
 
     }
