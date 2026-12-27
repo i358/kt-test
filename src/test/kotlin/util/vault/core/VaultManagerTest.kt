@@ -1,7 +1,8 @@
+package util.vault.core
+
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import util.logger.LoggerInstance
-import util.vault.core.VaultManager
 import util.vault.crypto.AesGcmProvider
 import util.vault.crypto.EncryptionManager
 import util.vault.platform.MasterKeyProvider
@@ -9,12 +10,12 @@ import util.vault.storage.FileVaultProvider
 import java.nio.file.Path
 import kotlin.test.assertContentEquals
 
-class VaultManagerTests {
+class VaultManagerTest {
 
     val logger = LoggerInstance("Vault / File Provider")
 
     @Test
-    fun `test with pseudo master key`(@TempDir dir: Path){
+    fun `saves and loads vault with an in-memory master key provider`(@TempDir dir: Path){
         val crypt = EncryptionManager(AesGcmProvider())
         val testKey = crypt.generateMasterKey()
         val testData = "bye bye, world!".toByteArray()

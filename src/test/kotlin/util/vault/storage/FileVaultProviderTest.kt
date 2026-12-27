@@ -1,12 +1,13 @@
+package util.vault.storage
+
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import util.logger.LoggerInstance
-import util.vault.storage.FileVaultProvider
 import java.nio.file.Path
 import kotlin.test.assertContentEquals
 import kotlin.test.assertNull
 
-class FileTests {
+class FileVaultProviderTest {
 
     val logger = LoggerInstance("Vault/File")
     @Test
