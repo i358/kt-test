@@ -1,6 +1,7 @@
 package util.vault.platform.windows
 
 import com.sun.jna.platform.win32.Crypt32Util.cryptUnprotectData
+import util.checkDpApiSupport
 import util.vault.platform.MasterKeyProvider
 import java.nio.file.Files
 import java.nio.file.Path
@@ -15,10 +16,5 @@ class DpApiProvider(private val keyfile: Path): MasterKeyProvider {
         }
         return cryptUnprotectData(protectedData)
     }
-    private fun checkDpApiSupport() {
-        val os = System.getProperty("os.name").orEmpty()
-        if (!os.startsWith("Windows", ignoreCase = true)) {
-            throw UnsupportedOperationException("DPAPI is only supported on Windows.")
-        }
-    }
+
 }
