@@ -15,7 +15,6 @@ class DpApiKeyInitializer(
 ) {
     fun initialize(){
         checkDpApiSupport()
-        val fileProvider = FileVaultProvider(vaultFile)
         check(Files.notExists(vaultFile)) { "Cannot initialize a master key for an existing vault." }
 
         val masterKey = crypt.generateMasterKey()

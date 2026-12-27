@@ -1,9 +1,16 @@
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import util.logger.Level
 import util.logger.LoggerInstance
+import util.vault.core.VaultManager
 import util.vault.crypto.AesGcmProvider
 import util.vault.crypto.EncryptionManager
+import util.vault.platform.windows.DpApiKeyInitializer
+import util.vault.platform.windows.DpApiProvider
+import util.vault.storage.FileVaultProvider
+import java.nio.file.Path
 import javax.crypto.AEADBadTagException
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
@@ -55,6 +62,37 @@ class CryptoTests {
             Master key generated
             0x$mkey
         """.trimIndent())
+    }
+
+    @Test
+    fun `DPAPI Crypt Test`(@TempDir masterKeyDir: Path, @TempDir vaultFileDir: Path){
+        val logger = LoggerInstance("Crypto / Vault")
+        val crypt = EncryptionManager(AesGcmProvider())
+        DpApiKeyInitializer(
+            masterKeyDir.resolve("master.key"),
+            vaultFileDir.resolve("vault.enc"),
+            crypt
+        )
+            .initialize()
+
+        val dpapi = DpApiProvider(masterKeyDir.resolve("master.key"))
+
+        val fileProvider = FileVaultProvider(vaultFileDir.resolve("vault.enc"))
+
+        val vault = VaultManager(fileProvider, dpapi, crypt)
+        val data = "hello crypto! you can't read this. It's Schrodinger's hash.".toByteArray()
+
+        vault.save(data)
+
+        val newDpApi = DpApiProvider(masterKeyDir.resolve("master.key"))
+        val newVault = VaultManager(fileProvider, newDpApi, crypt)
+
+        logger.debug(vault.load()?.decodeToString())
+        logger.debug(newVault.load()?.decodeToString())
+
+        assertContentEquals(vault.load(), newVault.load())
+
+
     }
 
 }
