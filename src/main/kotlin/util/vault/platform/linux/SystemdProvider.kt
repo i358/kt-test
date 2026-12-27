@@ -40,6 +40,11 @@ class SystemdProvider(private val c: String) : MasterKeyProvider {
         if (!keyfile.startsWith(dir)) {
             throw SecurityException("Credential path escapes the systemd credential directory.")
         }
-        return Files.readAllBytes(keyfile)
+
+        val key = Files.readAllBytes(keyfile)
+
+        if(key.isEmpty()) throw IllegalStateException("Master key file is empty.")
+
+        return key
     }
 }

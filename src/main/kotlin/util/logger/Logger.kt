@@ -5,7 +5,7 @@ import java.time.LocalDateTime
 
 
 object Logger {
-    var level: Level = INFO
+    var level: Level = TRACE
     private val formatter = Formatter()
 
     internal fun log(
