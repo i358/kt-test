@@ -1,5 +1,6 @@
 package util.vault.core
 
+import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import util.logger.LoggerInstance
@@ -15,7 +16,7 @@ class VaultManagerTest {
     val logger = LoggerInstance("Vault / File Provider")
 
     @Test
-    fun `saves and loads vault with an in-memory master key provider`(@TempDir dir: Path){
+    fun `saves and loads vault with an in-memory master key provider`(@TempDir dir: Path) = runBlocking<Unit>{
         val crypt = EncryptionManager(AesGcmProvider())
         val testKey = crypt.generateMasterKey()
         val testData = "bye bye, world!".toByteArray()

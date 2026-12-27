@@ -1,5 +1,7 @@
 package util.vault.core
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import util.vault.crypto.EncryptionManager
 import util.vault.platform.MasterKeyProvider
 
@@ -9,13 +11,13 @@ class VaultManager(
     private val crypt: EncryptionManager
 ) {
 
-    fun load(): ByteArray? {
-        val protectedData = vaultStorage.read() ?: return null
+    suspend fun load(): ByteArray? = withContext(Dispatchers.IO) {
+        val protectedData = vaultStorage.read() ?: return@withContext null
         val masterKey = masterKeyProvider.getMasterKey()
-        return crypt.decrypt(protectedData, masterKey)
+        crypt.decrypt(protectedData, masterKey)
     }
 
-    fun save(data: ByteArray){
+    suspend fun save(data: ByteArray) = withContext(Dispatchers.IO) {
         val masterKey = masterKeyProvider.getMasterKey()
         val protectedData = crypt.encrypt(data, masterKey)
         vaultStorage.write(protectedData)

@@ -5,6 +5,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Test
 import kotlin.time.Duration.Companion.milliseconds
@@ -49,6 +51,26 @@ class CoroutineTest {
 
         println(Thread.currentThread().name)
     }
+
+    @Test
+    fun `race cond`() = runBlocking<Unit> {
+        var bal = 0
+        val mutex = Mutex()
+
+        coroutineScope {
+            repeat(2){
+                launch {
+                    mutex.withLock {
+                        val cur= bal
+                        delay(100.milliseconds)
+                        bal = cur + 100
+                    }
+                }
+            }
+        }
+        println(bal)
+    }
+
 
     suspend fun getUser(): String {
         delay(1.seconds)
