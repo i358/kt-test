@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import util.logger.LoggerInstance
 import util.vault.storage.FileVaultProvider
 import java.nio.file.Path
 import kotlin.test.assertContentEquals
@@ -7,6 +8,7 @@ import kotlin.test.assertNull
 
 class FileTests {
 
+    val logger = LoggerInstance("Vault/File")
     @Test
     fun `returns null when vault does not exist`(@TempDir dir: Path){
         val provider = FileVaultProvider(dir.resolve("vault.enc"))
@@ -20,6 +22,8 @@ class FileTests {
         val data = "test data".toByteArray()
 
         provider.write(data)
+
+        logger.debug(provider.read()?.decodeToString())
 
         assertContentEquals(data, provider.read())
     }
