@@ -1,4 +1,9 @@
 package util.vault.core
 
-class VaultProvider {
+interface VaultProvider {
+
+    fun read(): ByteArray?
+
+    fun write(protectedData: ByteArray)
+
 }
