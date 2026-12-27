@@ -7,19 +7,19 @@ import java.nio.file.Path
 import kotlin.test.assertContentEquals
 import kotlin.test.assertNull
 
-class FileVaultProviderTest {
+class FileVaultStorageTest {
 
     val logger = LoggerInstance("Vault/File")
     @Test
     fun `returns null when vault does not exist`(@TempDir dir: Path){
-        val provider = FileVaultProvider(dir.resolve("vault.enc"))
+        val provider = FileVaultStorage(dir.resolve("vault.enc"))
 
         assertNull(provider.read())
     }
 
     @Test
     fun `writes and reads vault data`(@TempDir dir: Path){
-        val provider = FileVaultProvider(dir.resolve("vault.enc"))
+        val provider = FileVaultStorage(dir.resolve("vault.enc"))
         val data = "test data".toByteArray()
 
         provider.write(data)
@@ -31,7 +31,7 @@ class FileVaultProviderTest {
 
     @Test
     fun `replaces existing vault data`(@TempDir dir: Path){
-        val provider = FileVaultProvider(dir.resolve("vault.enc"))
+        val provider = FileVaultStorage(dir.resolve("vault.enc"))
         val oldData = "old data".toByteArray()
         val newData = "new data".toByteArray()
 

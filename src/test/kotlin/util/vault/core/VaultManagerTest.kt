@@ -6,7 +6,7 @@ import util.logger.LoggerInstance
 import util.vault.crypto.AesGcmProvider
 import util.vault.crypto.EncryptionManager
 import util.vault.platform.MasterKeyProvider
-import util.vault.storage.FileVaultProvider
+import util.vault.storage.FileVaultStorage
 import java.nio.file.Path
 import kotlin.test.assertContentEquals
 
@@ -24,7 +24,7 @@ class VaultManagerTest {
             override fun getMasterKey(): ByteArray = testKey.copyOf()
         }
 
-        val fileProvider = FileVaultProvider(dir.resolve("vault.enc"))
+        val fileProvider = FileVaultStorage(dir.resolve("vault.enc"))
 
         val vault = VaultManager(fileProvider, keyProvider, crypt)
         vault.save(testData)

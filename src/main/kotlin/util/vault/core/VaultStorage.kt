@@ -1,6 +1,6 @@
 package util.vault.core
 
-interface VaultProvider {
+interface VaultStorage {
 
     fun read(): ByteArray?
 

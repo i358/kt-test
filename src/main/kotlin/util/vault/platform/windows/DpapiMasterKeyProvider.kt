@@ -7,10 +7,10 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 
-class DpApiProvider(private val keyfile: Path): MasterKeyProvider {
+class DpapiMasterKeyProvider(private val protectedKeyFile: Path): MasterKeyProvider {
     override fun getMasterKey(): ByteArray {
         checkDpApiSupport()
-        val protectedData = Files.readAllBytes(keyfile)
+        val protectedData = Files.readAllBytes(protectedKeyFile)
         if (protectedData.isEmpty()) {
             throw IllegalStateException("Protected master key file is empty.")
         }

@@ -1,12 +1,12 @@
 package util.vault.storage
 
-import util.vault.core.VaultProvider
+import util.vault.core.VaultStorage
 import java.nio.file.Files
 import java.nio.file.NoSuchFileException
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 
-class FileVaultProvider(private val vaultFile: Path): VaultProvider {
+class FileVaultStorage(private val vaultFile: Path): VaultStorage {
 
     override fun read(): ByteArray? {
         return try{
