@@ -3,7 +3,9 @@ import util.logger.Level
 import util.logger.LoggerInstance
 import util.vault.crypto.AesGcmProvider
 import util.vault.crypto.EncryptionManager
+import javax.crypto.AEADBadTagException
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class CryptoTests {
 
@@ -38,10 +40,8 @@ class CryptoTests {
         val corrupted = protected.copyOf()
         corrupted[corrupted.lastIndex] =
             (corrupted.last().toInt() xor 1).toByte()
-        try {
+        assertFailsWith<AEADBadTagException> {
             crypt.decrypt(corrupted, key)
-        } catch (e: Exception) {
-            logger.error("Error while decrypting corrupted data: ", exception = e)
         }
 
     }
