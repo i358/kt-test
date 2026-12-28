@@ -1,8 +1,8 @@
 package util.vault
 
 class VaultCodec(
-    private val credentialCodec: CredentialCodec = CredentialCodec(),
-    val version: Int = 1
+    val version: Int = 1,
+    private val credentialCodec: CredentialCodec = CredentialCodec()
 ) {
 
     init {
