@@ -1,6 +1,6 @@
 package util.vault
 
-class Credential(
+data class Credential(
     val key: String,
     val value: String,
     val required: Boolean = false,
