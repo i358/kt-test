@@ -20,6 +20,11 @@ class VaultCodecTest {
         println(decoded.joinToString("\n") { "${it.key}:${it.value}" })
 
         assertEquals(credentials.size, decoded.size)
+        credentials.zip(decoded).forEach { (expected, actual) ->
+            assertEquals(expected.key, actual.key)
+            assertEquals(expected.value, actual.value)
+            assertEquals(expected.required, actual.required)
+        }
     }
 
 }
