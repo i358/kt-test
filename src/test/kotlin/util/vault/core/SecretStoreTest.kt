@@ -1,5 +1,6 @@
 package util.vault.core
 
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -30,6 +31,12 @@ class SecretStoreTest {
 
         val store = SecretStore(vault)
         store.set(Credential("token", "abc", true))
+        launch {
+            for(i in 1..10){
+                store.set(Credential("key.$i", "value.$i", true))
+                assertEquals("value.$i", store.get("key.$i"))
+            }
+        }
         store.set(Credential("database.password", "123", false))
         val token = store.get("token")
         val password = store.get("database.password")
@@ -39,7 +46,7 @@ class SecretStoreTest {
         assertEquals("123", password)
 
         store.set(Credential("token", "124"))
-
+        assertEquals("124", store.get("token"))
         assertTrue { store.remove("database.password") }
 
         assertNull(store.get("database.password"))
